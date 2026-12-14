@@ -324,7 +324,7 @@
 
     const ir = (i) => {
       const max = maxIndice();
-      indice = ((i % (max + 1)) + (max + 1)) % (max + 1);
+      indice = Math.max(0, Math.min(i, max));
       const desplazamiento = pista.children[indice];
       if (!desplazamiento) return;
       pista.style.transform = `translateX(-${desplazamiento.offsetLeft}px)`;
@@ -335,7 +335,14 @@
       });
     };
 
-    const avanzar = (dir) => ir(indice + dir * porPagina());
+    const avanzar = (dir) => {
+      const max = maxIndice();
+      let next = indice + dir * porPagina();
+      if (dir > 0 && indice >= max) next = 0;
+      else if (dir < 0 && indice <= 0) next = max;
+      else next = Math.max(0, Math.min(next, max));
+      ir(next);
+    };
 
     renderPuntos();
     ir(0);
