@@ -37,6 +37,7 @@
     String(str).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
     );
+  const escapeAttr = escapeHTML;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
