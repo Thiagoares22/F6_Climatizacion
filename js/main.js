@@ -337,7 +337,7 @@
 
     const avanzar = (dir) => {
       const max = maxIndice();
-      let next = indice + dir * porPagina();
+      let next = indice + dir;
       if (dir > 0 && indice >= max) next = 0;
       else if (dir < 0 && indice <= 0) next = max;
       else next = Math.max(0, Math.min(next, max));
