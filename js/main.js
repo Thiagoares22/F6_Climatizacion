@@ -6,7 +6,7 @@
      2. Navegación y menú lateral
      3. Renderizado de contenido (desde DATOS)
      4. Galería y lightbox
-     5. Carrusel de testimonios
+     5. Carrusel de trabajos del mes
      6. Acordeón de preguntas
      7. Formulario y avisos
      8. Scroll: progreso, header y enlace activo
@@ -153,27 +153,19 @@
       </button>`).join("");
   }
 
-  function renderTestimonios() {
+  function renderTrabajosMes() {
     const pista = $("#carruselPista");
     if (!pista) return;
 
-    pista.innerHTML = D.TESTIMONIOS.map((t) => {
-      const estrellas = Array.from({ length: 5 })
-        .map((_, i) =>
-          `<svg aria-hidden="true" style="${i < t.estrellas ? "" : "opacity:.25"}"><use href="#i-star"></use></svg>`
-        ).join("");
+    pista.innerHTML = D.TRABAJOS_MES.map((t) => {
       return `
       <div class="testimonio">
-        <figure class="testimonio__tarjeta">
-          <div class="testimonio__estrellas" aria-label="${t.estrellas} de 5 estrellas">${estrellas}</div>
-          <blockquote class="testimonio__texto">${escapeHTML(t.texto)}</blockquote>
-          <figcaption class="testimonio__autor">
-            <img class="testimonio__avatar" src="${imgUnsplash(t.foto, 120, 120)}"
-                 alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <span class="testimonio__datos">
-              <strong>${escapeHTML(t.nombre)}</strong>
-              <span>${escapeHTML(t.lugar)}</span>
-            </span>
+        <figure class="testimonio__tarjeta testimonio__tarjeta--trabajo">
+          <div class="testimonio__media">
+            <img src="${escapeAttr(t.img)}" alt="${escapeAttr(t.titulo)}" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="testimonio__pie">
+            <strong class="testimonio__titulo">${escapeHTML(t.titulo)}</strong>
           </figcaption>
         </figure>
       </div>`;
@@ -304,7 +296,7 @@
   }
 
   /* -------------------------------------------------------------
-     5. Carrusel de testimonios
+     5. Carrusel de trabajos del mes
      ------------------------------------------------------------- */
   function initCarrusel() {
     const pista = $("#carruselPista");
@@ -312,11 +304,11 @@
     if (!pista || !puntos) return;
 
     let indice = 0;
-    const total = D.TESTIMONIOS.length;
+    const total = D.TRABAJOS_MES.length;
     let timer = null;
 
-    // En desktop se muestran 2 testimonios por vez
-    const porPagina = () => (window.innerWidth >= 1024 ? 1 : 1);
+    // Cantidad visible segun ancho
+    const porPagina = () => (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
     const maxIndice = () => Math.max(0, total - porPagina());
 
     const renderPuntos = () => {
@@ -324,7 +316,7 @@
       puntos.innerHTML = Array.from({ length: n })
         .map((_, i) =>
           `<button class="carrusel__punto${i === indice ? " activo" : ""}" type="button" role="tab"
-                   aria-selected="${i === indice}" aria-label="Ir al grupo de testimonios ${i + 1}"></button>`
+                   aria-selected="${i === indice}" aria-label="Ir al trabajo ${i + 1}"></button>`
         )
         .join("");
     };
@@ -695,7 +687,7 @@
 
     renderServicios();
     renderGaleria();
-    renderTestimonios();
+    renderTrabajosMes();
     renderFaq();
     renderArticulos();
 

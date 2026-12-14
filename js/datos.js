@@ -123,46 +123,34 @@ const GALERIA = [
 ];
 
 /* ---------------------------------------------------------------
-   4. Testimonios
+   4. Trabajos del mes (cambiar cada mes)
    --------------------------------------------------------------- */
-const TESTIMONIOS = [
+const TRABAJOS_MES = [
   {
-    texto: "Me preguntaron todo por WhatsApp y al día siguiente el técnico estaba en casa. La heladera volvió a enfriar como el primer día, y me convocaron por las dudas de la garantía.",
-    nombre: "Mariana López",
-    lugar: "Vicente López",
-    foto: "photo-1494790108377-be9c29b29330",
-    estrellas: 5
+    titulo: "Colocación de aire acondicionado",
+    img: "./imagenes/trabajos/colocacion-aire-acondicionado.jpg"
   },
   {
-    texto: "Tenemos un bar y los freezers son la vida del negocio. Atienden urgencias un domingo y nunca nos dejaron sin servicio. Altamente recomendados para el comercio.",
-    nombre: "Javier Souto",
-    lugar: "Palermo",
-    foto: "photo-1507003211169-0a1dd7228f2d",
-    estrellas: 5
+    titulo: "Colocación de aire acondicionado",
+    img: "./imagenes/trabajos/colocacion-aire-acondicionado-2.jpg"
   },
   {
-    texto: "Instalaron tres aires en la oficina y el espacio quedó fresco todo el verano. Muy ordenado el trabajo: dejaron todo limpio y nos explicaron cada punto del presupuesto.",
-    nombre: "Silvia Romano",
-    lugar: "Belgrano",
-    foto: "photo-1438761681033-6461ffad8d80",
-    estrellas: 5
+    titulo: "Limpieza de aire acondicionado",
+    img: "./imagenes/trabajos/limpieza-aire-acondicionado.jpg"
   },
   {
-    texto: "Me diagnosticaron por teléfono sin cobrar nada y me confirmaron que el problema era el termostato. Cambiaron la pieza y quedó como nuevo.",
-    nombre: "Rodrigo Ferreyra",
-    lugar: "San Isidro",
-    foto: "photo-1500648767791-00dcc994a43e",
-    estrellas: 4
+    titulo: "Limpieza de aire acondicionado",
+    img: "./imagenes/trabajos/limpieza-aire-acondicionado-2.jpg"
   },
   {
-    texto: "Armamos el contrato de mantenimiento para la cámara del depósito. Responden, avisan con tiempo y la documentación impecable.",
-    nombre: "Andrea Molina",
-    lugar: "Villa Crespo",
-    foto: "photo-1560250097-0b93528c311a",
-    estrellas: 5
+    titulo: "Limpieza y cambio de capacitor",
+    img: "./imagenes/trabajos/limpieza-cambio-capacitor-aire.jpg"
+  },
+  {
+    titulo: "Carga de refrigerante",
+    img: "./imagenes/trabajos/carga-refrigerante-aire.jpg"
   }
 ];
-
 /* ---------------------------------------------------------------
    5. Preguntas frecuentes
    --------------------------------------------------------------- */
@@ -349,5 +337,5 @@ const ICONOS = {
    8. Exportación
    --------------------------------------------------------------- */
 window.DATOS = {
-  CONFIG, SERVICIOS, GALERIA, TESTIMONIOS, FAQ, ARTICULOS, ICONOS, waLink
+  CONFIG, SERVICIOS, GALERIA, TRABAJOS_MES, FAQ, ARTICULOS, ICONOS, waLink
 };
